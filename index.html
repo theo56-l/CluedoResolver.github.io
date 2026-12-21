@@ -3,8 +3,15 @@
 <style>
 :root{--ink:#1d2b40;--navy:#172b45;--blue:#315779;--gold:#c7a45b;--paper:#fffefa;--bg:#f2efe8;--line:#ded8cb;--muted:#697586;--green:#e8f3eb;--red:#f9e9e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui}header{background:linear-gradient(120deg,#14243b,#315779);color:#fff;padding:25px max(18px,calc((100vw - 1050px)/2));border-bottom:5px solid var(--gold)}header small{color:#e5ca8c;letter-spacing:.14em;text-transform:uppercase;font-weight:700}h1{font:bold clamp(28px,5vw,40px) Georgia;margin:5px 0}header p{margin:0;color:#e5ebf1}main{max-width:1050px;margin:20px auto;padding:0 14px 50px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px;margin:0 0 14px}h2{font:bold 21px Georgia;color:var(--navy);margin:0 0 10px}h3{font-size:15px;color:var(--blue)}.hint,.pr{font-size:12px;color:var(--muted)}button,.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer}button.secondary,.btn{background:#e5e0d5;color:var(--ink)}button:disabled{opacity:.4}.danger{background:#8c3d42!important;color:#fff!important}.actions,.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tab.active{background:var(--navy);color:#fff}.screen,.sub{display:none}.screen.active,.sub.active{display:block}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.f3{grid-template-columns:repeat(3,minmax(0,1fr))}.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 4px}.field select,.row input:not([type=radio]){width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}.row{display:grid;grid-template-columns:1fr 100px 70px;gap:8px;margin:6px 0;align-items:center}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.cards label{display:flex;gap:7px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}.callout{background:#f1eee6;border-radius:9px;padding:11px;margin:10px 0;font-size:13px}.warn{background:var(--red)}.turnhead{display:flex;justify-content:space-between;gap:8px}.pill{font-size:12px;background:#e8edf2;padding:4px 8px;border-radius:30px}.recommend{border:1px solid #d5e4d8;background:var(--green);padding:12px;border-radius:10px;margin-top:10px;font-size:13px}.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.result{border:1px solid var(--line);border-radius:9px;padding:12px}.result p{margin:4px 0;font-size:13px}.history button{display:block;width:100%;text-align:left;margin:5px 0;background:#e8e4dc;color:var(--ink);font-weight:500}.history button.active{background:#d6e2eb}.hidden{display:none!important}.status{font-size:12px;color:var(--muted);margin-left:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:4px 6px;text-align:center;font-size:13px}td:first-child,th:first-child{text-align:left}td.ok{background:var(--green);font-weight:700}td.no{color:#b5b0a4}td.p{cursor:pointer}@media(max-width:650px){.fields,.resultgrid,.f3{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}
 #over{position:fixed;inset:0;z-index:99;background:rgba(10,20,35,.8);display:flex;align-items:center;justify-content:center;padding:16px}#over .box{background:var(--paper);border:2px solid var(--gold);border-radius:16px;max-width:440px;width:100%;padding:24px;text-align:center}#over h2{font-size:28px}#over .sol{display:grid;gap:6px;margin:14px 0;text-align:left}#over .sol div{background:#f1eee6;border-radius:8px;padding:8px 12px;font-weight:700}#over .sol small{display:block;color:var(--muted);font-weight:400}#over .actions{justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{display:inline-block;width:auto;margin:0;text-align:center;color:var(--ink);padding:6px 11px;border:1px solid #c9c2b0;border-radius:999px;background:#fff;cursor:pointer;font-size:13px}.chip.on{color:var(--ink);background:#fff0c2;border-color:var(--gold);font-weight:700}
+.modes{display:flex;margin:0 0 12px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.modes button{flex:1;display:block;width:auto;margin:0;border-radius:0;text-align:center;background:#e5e0d5;color:var(--ink)}.modes button.on{background:var(--blue);color:#fff}
+.q{display:inline-block;width:22px;height:22px;padding:0;margin-left:6px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;line-height:22px;text-align:center;vertical-align:middle}.qbox{background:#fff7dc;border-left:3px solid var(--gold);padding:8px 10px;margin:4px 0 8px;font-size:13px;border-radius:6px;font-weight:400;color:var(--ink)}
+body:not(.clean) #brief,body:not(.clean) .q,body:not(.clean) .qbox{display:none}
+body.clean header p,body.clean header small,body.clean .tabs,body.clean #tip,body.clean #deduce,body.clean #known,body.clean #history,body.clean #save,body.clean #export,body.clean label.btn,body.clean #status,body.clean #addMissed,body.clean #del{display:none!important}
+body.clean #entry{display:block!important}body.clean .hint:not(#sugInfo):not(#dealHint){display:none}body.clean header{padding-bottom:10px}
 #calc{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff;padding:8px 12px;border-radius:0 0 10px 10px;font-size:13px;margin:-20px 0 12px}#calc progress{width:100%;height:8px;display:block;margin-top:4px;accent-color:var(--gold)}</style></head><body>
 <header><small>Édition personnalisée · enquête interactive</small><h1>CLUEDO — Carnet du détective</h1><p>Un moteur de contraintes exploite chaque information saisie.</p></header><main><div id="calc" class="hidden"><span id="calcTxt"></span><progress id="calcBar" max="100" value="0"></progress></div>
+<div class="modes"><button id="vClassic" type="button">Classique</button><button id="vClean" type="button">Épuré</button></div>
 <div class="actions"><button id="save">Enregistrer</button><button class="secondary" id="export">Exporter (JSON)</button><label class="btn">Importer<input id="import" type="file" accept=".json" hidden></label><button class="danger" id="reset">Nouvelle partie</button><span class="status" id="status">Sauvegarde automatique</span></div>
 <section id="setup" class="screen active">
 <div class="panel"><h2>1 · Configuration</h2><p class="hint">Nom de chaque joueur, dans l'ordre de jeu autour de la table. Coche « Moi ». Le nombre de cartes est facultatif : sans lui, le solveur suppose une distribution équitable (écart d'une carte au plus).</p>
@@ -12,16 +19,17 @@
 <div class="panel"><h2>2 · Mes cartes</h2><p class="hint">Certitudes absolues : jamais dans l'enveloppe ni chez les autres.</p><div id="setupCards"></div></div><div id="setupAlert"></div><button id="start">Commencer l'enquête →</button></section>
 <section id="game" class="screen"><div id="alert"></div>
 <div class="tabs"><button class="tab active" data-tab="entry">Tour en cours</button><button class="tab" data-tab="deduce">Déductions & suggestions</button><button class="tab" data-tab="known">Cartes & joueurs</button><button class="tab" data-tab="history">Historique</button></div>
-<section id="entry" class="sub active"><div class="panel"><div class="turnhead"><h2 id="turnTitle"></h2><span class="pill" id="turnProgress"></span></div><div class="callout" id="tip"></div>
+<section id="entry" class="sub active"><div class="panel" id="brief"></div><div class="panel"><div class="turnhead"><h2 id="turnTitle"></h2><span class="pill" id="turnProgress"></span></div><div class="callout" id="tip"></div>
 <div class="fields"><div class="field"><label>Qui joue ?</label><select id="asker"></select></div><div class="field"><label>Type d'entrée</label><select id="entryType"><option value="normal">Tour observé</option><option value="move">Déplacement : aucune suggestion (je ne demande rien)</option><option value="missed">Tour non observé (rien n'est déduit)</option></select></div></div>
 <div id="sug"><div class="fields f3" style="margin-top:10px"><div class="field"><label>Suspect</label><select id="c0"></select></div><div class="field"><label>Arme</label><select id="c1"></select></div><div class="field"><label>Pièce</label><select id="c2"></select></div></div>
-<div class="fields" style="margin-top:10px"><div class="field"><label>Stratégie de suggestion</label><select id="emode"></select></div><div class="field hidden" id="etw"><label>Carte à tester</label><select id="etarget"></select></div></div><div class="actions"><button id="suggest" type="button">💡 Suggérer et placer les cartes</button></div><div class="hint" id="sugInfo"></div>
+<div id="mySug"><div class="field" style="margin-top:10px"><label>Salles accessibles ce tour (selon ton dé ; aucune cochée = toutes)</label><div id="rooms" class="chips"></div><select id="pos" style="margin-top:6px"></select></div>
+<div class="fields" style="margin-top:10px"><div class="field"><label>Stratégie de suggestion</label><select id="emode"></select></div><div class="field hidden" id="etw"><label>Carte à tester</label><select id="etarget"></select></div></div><div class="actions"><button id="suggest" type="button">💡 Suggérer et placer les cartes</button></div><div class="hint" id="sugInfo"></div></div>
 <div class="fields" style="margin-top:10px"><div class="field"><label>Qui a montré une carte ?</label><select id="resp"></select></div><div class="field" id="shownWrap"><label>Carte montrée</label><select id="shown"></select></div></div></div></div>
 <div class="panel"><h2>Fin de tour · accusation</h2><div class="fields"><div class="field"><label>Une accusation a-t-elle été faite ?</label><select id="accToggle"><option value="no">Non</option><option value="yes">Oui</option></select></div></div>
 <div id="accFields" class="hidden"><div class="fields" style="margin-top:10px"><div class="field"><label>Résultat</label><select id="accRes"><option value="bad">Incorrecte</option><option value="ok">Correcte</option></select></div></div><div class="fields f3" style="margin-top:10px"><div class="field"><select id="accC0"></select></div><div class="field"><select id="accC1"></select></div><div class="field"><select id="accC2"></select></div></div><p class="hint" id="accWho"></p><p class="hint">Incorrecte : le joueur ne suggère plus mais continue de répondre, et la combinaison est exclue. Correcte : l'enveloppe est connue.</p></div>
 <div class="actions"><button class="secondary" id="prev">← Précédent</button><button id="next">Enregistrer & suivant →</button><button class="secondary" id="addMissed">+ Tour non observé</button><button class="secondary" id="del">Supprimer ce tour</button></div></div></section>
 <section id="deduce" class="sub"><div class="panel"><h2>Enveloppe : possibilités actuelles</h2><div id="possibilities"></div></div>
-<div class="panel"><h2>Suggestions recommandées</h2><div class="fields"><div class="field"><label>Objectif</label><select id="mode"></select></div><div class="field hidden" id="tw"><label>Carte à tester</label><select id="target"></select></div></div><div id="advice"></div></div></section>
+<div class="panel" id="advPanel"><h2>Suggestions recommandées</h2><div class="fields"><div class="field"><label>Objectif</label><select id="mode"></select></div><div class="field hidden" id="tw"><label>Carte à tester</label><select id="target"></select></div></div><div id="advice"></div></div></section>
 <section id="known" class="sub"><div class="panel"><h2>Mes cartes</h2><div id="myCards"></div></div><div class="panel"><h2>Matrice des possessions</h2><p class="hint">✓ certain · ✗ impossible · ≈ % estimé par échantillonnage (non exact). Touche une case joueur pour fixer un fait connu hors tours (⊕ possède, ⊖ ne possède pas).</p><div style="overflow:auto"><table id="matrix"></table></div></div></section>
 <section id="history" class="sub"><div class="panel"><h2>Historique</h2><div class="history" id="historyList"></div></div></section></section></main>
 <div id="over" class="hidden"><div class="box"><div style="font-size:48px">🏆</div><h2 id="overT"></h2><p id="overS"></p><div class="sol" id="overSol"></div><div class="actions"><button id="overNew">Nouvelle partie</button><button class="secondary" id="overHist">Voir l'historique</button><button class="secondary" id="overClose">Fermer</button></div></div></div>
@@ -117,17 +125,24 @@ function explain(){
 function count(M,fix,wm,lim){
  const{n,cl,lo,hi}=M,G=n+3,dom=M.dom.slice();for(const[c,mk]of fix||[])dom[c]&=mk;
  if(dom.some(d=>!d)||cl.some(q=>!q.length))return{tot:0};
- const sn=new Set(),U=cl.filter(q=>{const k=JSON.stringify(q);return!sn.has(k)&&sn.add(k)}),Q=U.filter(q=>!U.some(r=>r!==q&&r.length<=q.length&&r.every(l=>q.some(y=>y[0]===l[0]&&y[1]===l[1])))),inQ=c=>Q.some(q=>q.some(l=>l[0]===c)),
+ let cq=cl.map(q=>q.map(l=>[l[0],l[1]]));
+ for(let ch=1;ch;){ch=0;const nq=[];
+  for(const q0 of cq){const q=q0.map(([c,mk])=>[c,mk&dom[c]]).filter(l=>l[1]);
+   if(!q.length)return{tot:0};if(q.some(([c,mk])=>(dom[c]&~mk)===0))continue;
+   if(q.length===1){dom[q[0][0]]&=q[0][1];ch=1;continue}nq.push(q)}
+  cq=nq}
+ const sn=new Set(),U=cq.filter(q=>{const k=JSON.stringify(q);return!sn.has(k)&&sn.add(k)}),Q=U.filter(q=>!U.some(r=>r!==q&&r.length<=q.length&&r.every(l=>q.some(y=>y[0]===l[0]&&y[1]===l[1])))),inQ=c=>Q.some(q=>q.some(l=>l[0]===c)),
  ord=[...Array(21).keys()].sort((a,b)=>inQ(b)-inQ(a)||a-b),pos=[],lits=ord.map(()=>[]),clo=ord.map(()=>[]),act=[],fr=[];let S=0;ord.forEach((c,i)=>pos[c]=i);
  Q.map(q=>[q,Math.min(...q.map(l=>pos[l[0]])),Math.max(...q.map(l=>pos[l[0]]))]).sort((a,b)=>a[1]-b[1]).forEach(([q,f,l])=>{
   for(let j=act.length;j--;)if(act[j][0]<f){fr.push(act[j][1]);act.splice(j,1)}
   const s=fr.length?fr.pop():S++;act.push([l,s]);q.forEach(([c,mk])=>lits[pos[c]].push([s,mk]));clo[l].push(s)});
- if(S>22)return null;
- const SL=2**S,P=[1];for(let g=1;g<G;g++)P[g]=P[g-1]*10;
+ const rad=hi.map(h=>h+1),P=[1];for(let g=1;g<G;g++)P[g]=P[g-1]*rad[g-1];
+ if(S>30||P[G-1]*rad[G-1]*2**S>2**52)return null;
+ const SL=2**S;
  const rem=Array.from({length:G},()=>Array(22).fill(0));
  for(let i=20;i>=0;i--){const c=ord[i];for(let g=0;g<G;g++)rem[g][i]=rem[g][i+1];
   const gs=new Set();for(let L=0;L<=n;L++)if(dom[c]>>L&1)gs.add(L<n?L:n+cat(c));gs.forEach(g=>rem[g][i]++)}
- const tr=(i,key,cb)=>{const ck=Math.floor(key/SL),b0=key%SL,c=ord[i],d=[];let x=ck;for(let g=0;g<G;g++){d[g]=x%10;x=(x-d[g])/10}
+ const tr=(i,key,cb)=>{const ck=Math.floor(key/SL),b0=key%SL,c=ord[i],d=[];let x=ck;for(let g=0;g<G;g++){d[g]=x%rad[g];x=(x-d[g])/rad[g]}
   for(let L=0;L<=n;L++){if(!(dom[c]>>L&1))continue;const g=L<n?L:n+cat(c);if(d[g]>=hi[g])continue;let b=b0,ok=1;
    for(const[s,mk]of lits[i])if(mk>>L&1)b|=1<<s;
    for(const s of clo[i]){if(!(b>>s&1)){ok=0;break}b&=~(1<<s)}
@@ -161,11 +176,11 @@ async function analyze(pg=()=>0,a=0,b=1){
 function decide(){const{EV,un,W,n}=R;if(R.EP){let b=0;R.EP.forEach((v,i)=>{if(v>R.EP[b])b=i});return{cert:EV.length===1,t:EV[b],p:R.EP[b]/R.tot}}const m=new Map();W.forEach(x=>{const k=env(x,n).join();m.set(k,(m.get(k)||0)+1)});const[k,v]=[...m].sort((a,b)=>b[1]-a[1])[0],cert=EV.length===1&&!un;return{cert,t:cert?EV[0]:k.split(",").map(Number),p:cert?1:v/W.length}}
 // Suggestion : gain d'information = information mutuelle entre le monde (ou l'enveloppe) et la réponse observée. Hypothèse : un joueur qui détient plusieurs cartes en montre une au hasard.
 async function advise(mode,target,pg=()=>0,a=0){
- const W=R.W.slice(0,400),N=W.length,n=R.n,me=S.me,seq=[],EN=W.map(x=>env(x,n));
+ const AR=S.turns[S.idx]?.rooms||[],W=R.W.slice(0,400),N=W.length,n=R.n,me=S.me,seq=[],EN=W.map(x=>env(x,n));
  for(let p=(me+1)%n;p!==me;p=(p+1)%n)seq.push(p);
  const key=[e=>e[0],e=>e[1],e=>e[2],e=>(e[0]*21+e[1])*21+e[2]],H=m=>-[...m.values()].reduce((s,v)=>s+v*Math.log2(v),0),
  ME=key.map(f=>{const m=new Map();EN.forEach(e=>m.set(f(e),(m.get(f(e))||0)+1/N));return m}),out=[];
- for(let s=0;s<6;s++){await pg(a+(1-a)*s/6);for(let w=6;w<12;w++)for(let r=12;r<21;r++){
+ for(let s=0;s<6;s++){await pg(a+(1-a)*s/6);for(let w=6;w<12;w++)for(let r=12;r<21;r++){if(AR.length&&!AR.includes(r))continue;
   const t=[s,w,r];
   if(mode==="confirm"&&!t.includes(+target)||mode==="bluff"&&!t.some(c=>S.own.includes(c)))continue;
   const Po=new Map(),J=key.map(()=>new Map());let hc=0;
@@ -184,7 +199,7 @@ async function run(label,fn){const id=++job,s=performance.now();let last=s;
   if(el>150){$("calc").classList.remove("hidden");$("calcBar").value=f*100;const eta=f>.08?el/f-el:Math.max(lastMs-el,100);$("calcTxt").textContent=`${label}… ${Math.round(f*100)} % · ≈ ${(eta/1000).toFixed(1)} s restantes`}
   await new Promise(r=>setTimeout(r))};
  try{const v=await fn(P);lastMs=(lastMs+performance.now()-s)/2;return v}catch(e){if(e!==0)throw e}finally{if(id===job)$("calc").classList.add("hidden")}}
-const advKey=()=>ver+"|"+$("mode").value+"|"+$("target").value;
+const advKey=()=>ver+"|"+$("mode").value+"|"+$("target").value+"|"+(S.turns[S.idx]?.rooms||[]).join();
 async function compute(adv){
  const key=advKey(),m=$("mode").value,tg=$("target").value;
  if(R&&R.ver===ver&&(!adv||R.bad||AC.key===key||decide().cert))return;
@@ -209,7 +224,7 @@ function showTurn(){
  GR.forEach(([g,a,b],k)=>sel("c"+k,cardOpts(a,b),"— "+g+" —",nv(t.c[k])));
  sel("resp",[["none","Personne n'a montré de carte"],...pl.filter(p=>p!==t.asker).map(p=>[p,p])],"— réponse non renseignée —",t.resp);
  sel("shown",t.c.filter(c=>c>=0&&(!mine||S.own.includes(c))).map(c=>[c,NM[c]]),mine?"— carte que j'ai montrée —":"Carte non vue / inconnue",nv(t.shown));
- $("sug").classList.toggle("hidden",t.type==="missed"||t.type==="move");$("shownWrap").classList.toggle("hidden",!t.resp||t.resp==="none");
+ $("sug").classList.toggle("hidden",t.type==="missed"||t.type==="move");renderRooms(t);mineOnly();renderBrief();$("shownWrap").classList.toggle("hidden",!t.resp||t.resp==="none");
  $("tip").textContent=(t.type==="move"?"Déplacement : le joueur ne fait aucune suggestion à ce tour, donc rien n'est déduit. Tu peux tout de même saisir une accusation en fin de tour.":t.type==="missed"?"Tour non observé : seul le joueur est noté ; aucune carte ni réponse n'est supposée, personne n'est déduit « passé ».":t.asker===meN?"Tu suggères : indique qui t'a montré une carte (ou personne) et la carte vue.":mine?"Tu réponds : indique précisément la carte que tu as montrée.":"Suggestion d'un autre joueur : indique qui a répondu, et la carte seulement si tu l'as vue.")+(el.includes(t.asker)?" ⚠ Ce joueur est éliminé par une accusation antérieure.":"");
  $("turnTitle").textContent="Tour "+(S.idx+1);$("turnProgress").textContent=(S.idx+1)+" / "+S.turns.length;$("prev").disabled=!S.idx;
  const a=t.acc;$("accToggle").value=a?"yes":"no";$("accFields").classList.toggle("hidden",!a);
@@ -233,9 +248,22 @@ function renderDeduce(){
  const box=$("possibilities");
  if(R.bad){box.innerHTML=`<div class="callout warn">Contradiction : aucune répartition ne respecte les informations saisies.<br>${(R.msgs.length?R.msgs:["Cause non localisée (calcul non conclu)."]).map(E).join("<br>")}</div>`;$("advice").innerHTML="";return}
  const{F,P,n,EV,un}=R;
- box.innerHTML=`<p><b>${EV.length}</b> enveloppe(s) compatible(s) — ${un?un+" non tranchée(s) (limite de calcul)":"décompte exact"}. ${R.exact?"Les % sont exacts (tous les "+R.tot.toLocaleString("fr")+" mondes possibles sont comptés).":"Les « ≈ % » sont estimés par échantillonnage."}</p><div class="resultgrid">`+GR.map(([g,a,b])=>`<div class="result"><b>${g}s</b>`+NM.map((nm,c)=>c>=a&&c<b&&F[c]>>n&1?`<p>${E(nm)} <span class="pr">${F[c]===1<<n?"certain":(R.exact?"":"≈")+Math.round(P[c][n]*100)+" %"}</span></p>`:"").join("")+"</div>").join("")+"</div>";
- ["target","etarget"].forEach(id=>[...$(id).options].forEach((o,c)=>o.textContent=`${NM[c]} (${R.exact?"":"≈"}${Math.round(P[c][n]*100)} % enveloppe)`));renderAdvice()}
-async function renderAdvice(){
+ box.innerHTML=`<p><b>${EV.length}</b> enveloppe(s) compatible(s) — ${un?un+" non tranchée(s) (limite de calcul)":"décompte exact"}. ${R.exact?"Les % sont exacts (tous les "+R.tot.toLocaleString("fr")+" mondes possibles sont comptés).":"Les « ≈ % » sont estimés par échantillonnage."}</p><div class="resultgrid">`+GR.map(([g,a,b])=>`<div class="result"><b>${g}s</b>`+NM.map((nm,c)=>c>=a&&c<b&&F[c]>>n&1?`<p>${E(nm)} <span class="pr">${F[c]===1<<n?"certain":(R.exact?"":"≈")+pp(P[c][n])+" %"}</span></p>`:"").join("")+"</div>").join("")+"</div>";
+ ["target","etarget"].forEach(id=>[...$(id).options].forEach((o,c)=>o.textContent=`${NM[c]} (${R.exact?"":"≈"}${pp(P[c][n])} % enveloppe)`));renderAdvice()}
+const pp=p=>R.exact?Math.round(p*100):Math.min(99,Math.max(1,Math.round(p*100))),mine=()=>S.turns[S.idx]?.asker===S.players[S.me];
+function mineOnly(){const m=mine();$("mySug").classList.toggle("hidden",!m);$("advPanel").classList.toggle("hidden",!m)}
+let bj=0;
+async function renderBrief(){const el=$("brief");if(!document.body.classList.contains("clean")||!S.started)return;const id=++bj,t=S.turns[S.idx],m=mine(),
+ step=t.type==="move"?"Déplacement : rien à saisir. Passe au tour suivant.":m?"À toi : touche 💡 pour placer ta suggestion, puis indique qui a répondu.":"Tour de "+t.asker+" : saisis sa suggestion et qui a répondu, puis « Enregistrer & suivant ».";
+ let h=`<h2>${E(t.asker)}${m?" (toi)":""}</h2><p><b>${E(step)}</b></p>`;el.innerHTML=h;
+ await compute(0);if(id!==bj||!R)return;
+ if(R.bad)h+=`<div class="callout">⚠ Contradiction : une saisie est incohérente. ${E(R.msgs.join(" "))}</div>`;
+ else{const n=R.n;h+=`<h3>Enveloppe <button class="q" type="button" data-h="Les trois cartes cachées. « certain » = déduit à coup sûr. Sinon : les cartes encore possibles avec leur probabilité${R.exact?" exacte":" estimée"}.">?</button></h3>`;
+  GR.forEach(([g,a,b])=>{const cs=[];for(let c=a;c<b;c++)if(R.F[c]>>n&1)cs.push(c);cs.sort((x,y)=>R.P[y][n]-R.P[x][n]);
+   h+=`<p><b>${g} :</b> `+(cs.length===1?`${E(NM[cs[0]])} ✔ certain`:cs.slice(0,3).map(c=>`${E(NM[c])} ${pp(R.P[c][n])} %`).join(" · ")+(cs.length>3?` · +${cs.length-3}`:""))+"</p>"});
+  if(m){const d=decide();h+=d.cert?`<div class="callout" style="background:var(--green)"><b>✅ Accuse maintenant</b><br>${d.t.map(c=>E(NM[c])).join(" + ")}</div>`:`<div class="callout"><b>${d.p>=.6?"⚖️ Accusation risquée":"🔎 Enquête"}</b><br>${d.p>=.6?"Combinaison la plus probable ("+pp(d.p)+" %) : "+d.t.map(c=>E(NM[c])).join(" + ")+". Sinon, enquête avec 💡.":"Place une suggestion avec 💡."}</div>`}}
+ el.innerHTML=h}
+async function renderAdvice(){mineOnly();if(!mine())return;
  const adv=$("advice");if(!R||R.bad||R.ver!==ver)return;
  if(elim(S.turns.length).includes(S.players[S.me])){adv.textContent="Tu es éliminé : tu ne peux plus suggérer.";return}
  const d=decide(),pc=v=>Math.round(v*100)+" %",nm=d.t.map(c=>E(NM[c])).join(" + "),
@@ -253,7 +281,7 @@ function renderKnown(){
  if(R.bad){$("matrix").innerHTML="<caption>⚠ Contradiction : clique sur une case ⊕/⊖ pour la modifier (⊕ → ⊖ → vide) jusqu'à ce que la contradiction disparaisse.</caption><tr><th>Carte</th>"+S.players.map(p=>`<th>${E(p)}</th>`).join("")+"</tr>"+NM.map((nm,c)=>`<tr><td>${E(nm)}</td>`+S.players.map((_,L)=>{const k=c+"|"+L,f=S.facts[k],q=L!==S.me;return `<td class="${q?"p":""}" ${q?`data-k="${k}"`:""}>${f===1?"⊕":f===0?"⊖":"·"}</td>`}).join("")+"</tr>").join("");return}
  const{F,P,n}=R;
  $("matrix").innerHTML="<tr><th>Carte</th><th>Statut</th>"+S.players.map(p=>`<th>${E(p)}</th>`).join("")+"<th>Env.</th></tr>"+NM.map((nm,c)=>`<tr><td>${E(nm)}</td><td class="pr">${stat(c)}</td>`+[...Array(n+1).keys()].map(L=>{const k=c+"|"+L,f=S.facts[k],sure=F[c]===1<<L,can=F[c]>>L&1,p=L<n&&L!==S.me;
-  return `<td class="${sure?"ok":can?"":"no"}${p?" p":""}" ${p?`data-k="${k}"`:""}>${sure?"✓":can?(R.exact?"":"≈")+Math.round(P[c][L]*100)+" %":"✗"}${f===1?" ⊕":f===0?" ⊖":""}</td>`}).join("")+"</tr>").join("")}
+  return `<td class="${sure?"ok":can?"":"no"}${p?" p":""}" ${p?`data-k="${k}"`:""}>${sure?"✓":can?(R.exact?"":"≈")+pp(P[c][L])+" %":"✗"}${f===1?" ⊕":f===0?" ⊖":""}</td>`}).join("")+"</tr>").join("")}
 async function refresh(){if(!S.started)return;const a=document.querySelector(".sub.active").id;if(a!=="deduce"&&a!=="known")return;
  await compute(a==="deduce"?1:0);if(!R||R.ver!==ver)return;if(a==="deduce")renderDeduce();else renderKnown()}
 function begin(){$("setup").classList.remove("active");$("game").classList.add("active");showTurn();banner();ver++}
@@ -279,6 +307,10 @@ const MODES=[["auto","Auto : accuser ou enquêter"],["balanced","Information glo
 ["target","etarget"].forEach(id=>$(id).innerHTML=NM.map((n,c)=>`<option value="${c}">${E(n)}</option>`).join(""));
 const stratUI=()=>["tw","etw"].forEach(id=>$(id).classList.toggle("hidden",$("mode").value!=="confirm"));
 ["mode","emode","target","etarget"].forEach(id=>$(id).onchange=e=>{const k=id.replace(/^e(?=mode|target)/,"");$(k).value=$("e"+k).value=e.target.value;stratUI();if(document.querySelector(".sub.active").id==="deduce")refresh()});
+const SEC={17:20,20:17,19:14,14:19},ROOMS=[12,13,14,15,16,17,18,19,20];
+function renderRooms(t){t.rooms=t.rooms||[];$("rooms").innerHTML=ROOMS.map(c=>`<button type="button" class="chip${t.rooms.includes(c)?" on":""}" data-r="${c}">${E(NM[c])}</button>`).join("");
+ $("pos").innerHTML='<option value="">Passage secret : je suis dans… (facultatif)</option>'+Object.keys(SEC).map(c=>`<option value="${c}">${E(NM[c])} → passage vers ${E(NM[SEC[c]])}</option>`).join("")}
+function setRooms(t){save();renderRooms(t);refresh()}
 async function autoAcc(){const t=S.turns[S.idx];
  if(!t.acc||t.asker!==S.players[S.me]||t.acc.c.every(x=>x>=0)||elim(S.idx).includes(t.asker))return;
  await compute(0);if(S.turns[S.idx]!==t||!R||R.bad||R.ver!==ver||!t.acc)return;
@@ -299,6 +331,8 @@ $("del").onclick=()=>{if(S.turns.length>1&&confirm("Supprimer ce tour ?")){S.tur
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.sub").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active");refresh()});
 $("matrix").onclick=e=>{const k=e.target.dataset.k;if(!k)return;const v=S.facts[k];if(v===undefined)S.facts[k]=1;else if(v===1)S.facts[k]=0;else delete S.facts[k];ver++;save();banner();refresh()};
 $("save").onclick=()=>save();
+$("rooms").onclick=e=>{const r=+e.target.dataset.r,t=S.turns[S.idx];if(!r)return;t.rooms=t.rooms.includes(r)?t.rooms.filter(x=>x!==r):[...t.rooms,r];setRooms(t)};
+$("pos").onchange=()=>{const t=S.turns[S.idx],r=SEC[+$("pos").value];if(r&&!t.rooms.includes(r))t.rooms.push(r);setRooms(t)};
 $("overClose").onclick=()=>$("over").classList.add("hidden");
 $("overNew").onclick=()=>{$("over").classList.add("hidden");$("reset").click()};
 $("overHist").onclick=()=>{$("over").classList.add("hidden");document.querySelector("[data-tab=history]").click()};
@@ -307,4 +341,13 @@ $("export").onclick=()=>{const a=document.createElement("a"),u=URL.createObjectU
 $("import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!Array.isArray(o.players)||!Array.isArray(o.turns)||!o.turns.length)throw 0;S={...S,...o,facts:o.facts||{}};save();location.reload()}catch(_){alert("Fichier de sauvegarde invalide.")}})};
 try{const old=JSON.parse(localStorage.getItem(KEY));if(old&&old.started)S={...S,...old}}catch(e){}
 if(S.started){S.idx=Math.min(S.idx,S.turns.length-1);begin()}
+const VK="cluedo-vue";
+function setView(v){document.body.classList.toggle("clean",v==="clean");$("vClassic").classList.toggle("on",v!=="clean");$("vClean").classList.toggle("on",v==="clean");try{localStorage.setItem(VK,v)}catch(e){}if(S.started)showTurn()}
+$("vClassic").onclick=()=>setView("classic");$("vClean").onclick=()=>setView("clean");
+const QH={entryType:"Tour observé : tu as vu la suggestion. Déplacement : le joueur n'a rien demandé. Non observé : tu n'as pas vu le tour, rien n'est déduit.",resp:"Le premier joueur, dans l'ordre du tour, qui a montré une carte. « Personne » si aucun n'a pu répondre.",shown:"Seulement si tu as vu la carte (tu as demandé ou répondu). Sinon laisse vide.",rooms:"Facultatif. Coche les salles que ton dé te permet d'atteindre : la suggestion choisira parmi elles (aucune cochée = toutes). Passage secret : si tu es dans Cuisine, Bureau, Salon ou Jardin d'hiver, choisis ta salle dans le menu pour ajouter la salle reliée.",emode:"Auto : le logiciel choisit entre accuser et enquêter. Les autres modes ciblent un suspect, une arme ou une pièce précise.",accToggle:"Incorrecte : le joueur ne suggère plus mais répond encore, et la combinaison est exclue. Correcte : l'enveloppe est connue, fin de partie."};
+const qb=h=>`<button type="button" class="q" data-h="${h.replace(/"/g,"&quot;")}">?</button>`;
+Object.entries(QH).forEach(([id,h])=>{const l=$(id).previousElementSibling;if(l)l.insertAdjacentHTML("beforeend",qb(h))});
+document.querySelectorAll("#setup .panel > h2").forEach(h=>{const n=h.nextElementSibling;if(n&&n.classList.contains("hint"))h.insertAdjacentHTML("beforeend",qb(n.textContent))});
+document.addEventListener("click",e=>{const b=e.target.closest(".q");if(!b)return;e.preventDefault();const k=b.closest("label,h2,h3")||b.parentElement,nx=k.nextElementSibling;if(nx&&nx.classList.contains("qbox")){nx.remove();return}const d=document.createElement("div");d.className="qbox";d.textContent=b.dataset.h;k.after(d)});
+let v0="classic";try{v0=localStorage.getItem(VK)||"classic"}catch(e){}setView(v0);
 </script></body></html>
